@@ -1,0 +1,53 @@
+@font-face { font-family: "Funnel Display"; src: url(fonts/funnel-display.woff2) format("woff2"); font-weight: 300 800; font-display: swap }
+@font-face { font-family: "Reddit Mono"; src: url(fonts/reddit-mono.woff2) format("woff2"); font-weight: 200 900; font-display: swap }
+:root { --green: #0d4a36; --deep: #08351f; --sun: #ffe45c; --stop: #ff8a75; --mist: #cfe3d8; --ink: #08291b }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--green); color: #fff; font: 18px/1.55 "Funnel Display", system-ui, sans-serif; overflow-wrap: anywhere }
+code, textarea, input:not([type]), select, .lane { font-family: "Reddit Mono", ui-monospace, monospace }
+code { font-size: .94em }
+header, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 30px }
+h1 { font-size: clamp(42px, 7.6vw, 96px); line-height: .98; letter-spacing: -.03em; font-weight: 750; margin: 0; padding-top: 54px; text-wrap: balance }
+h2 { font-size: 34px; line-height: 1.14; letter-spacing: -.015em; font-weight: 700; margin: 0 0 10px; text-wrap: balance }
+p { max-width: 66ch; margin: 0 0 14px }
+.lead { font-size: 21px; max-width: 60ch; margin: 24px 0 0 }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px }
+
+/* the way there and the way back */
+#road { display: grid; grid-template-columns: 190px 1fr 190px; margin-top: 46px; align-items: stretch }
+.end { background: var(--deep); padding: 18px 18px; display: flex; flex-direction: column; justify-content: center }
+.end b { font-size: 23px; line-height: 1.15 } .end span { font: 14px/1.35 "Reddit Mono", monospace; color: var(--mist); margin-top: 5px }
+.lanes { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 0; min-height: 176px }
+.lane { position: relative; height: 52px; font-size: 17px; font-weight: 600; display: flex; align-items: center }
+.bar { height: 100%; display: flex; align-items: center; padding: 0 40px 0 18px; white-space: nowrap; overflow: hidden; color: var(--ink) }
+.go .bar { background: var(--sun); width: 100%; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%) }
+.back { justify-content: flex-end } .back .bar { background: #fff; width: 100%; padding: 0 18px 0 42px; justify-content: flex-end; clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%) }
+.lane.cut .bar { width: 62%; background: var(--stop); clip-path: none; padding: 0 18px }
+.lane.cut::after { content: ""; position: absolute; top: -7px; bottom: -7px; width: 9px; background: var(--stop) }
+.go.cut::after { left: calc(62% + 9px) } .back.cut::after { right: calc(62% + 9px) }
+.first { margin-top: 30px } .first h2 { font-size: 42px } #why { font-size: 19px; min-height: 60px }
+
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px }
+fieldset { border: 0; margin: 0; padding: 20px 24px 22px; background: #fff; color: var(--ink); min-width: 0 }
+legend { float: left; width: 100%; font-size: 24px; font-weight: 700; margin-bottom: 12px; padding: 0 } legend + * { clear: both }
+label { display: block; font-weight: 650; margin-top: 14px } label span { font-weight: 400 } .two label { margin-top: 0 }
+.two { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px }
+textarea, select, input:not([type]) { width: 100%; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.5; padding: 9px 11px; margin: 5px 0 0 }
+textarea { resize: vertical; display: block } ::placeholder { color: #55695f; opacity: 1 }
+.check { display: flex; flex-wrap: wrap; gap: 4px 9px; align-items: center; font-weight: 500 } .check input { width: 19px; height: 19px; margin: 0; accent-color: var(--green) }
+button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px solid var(--ink); padding: 2px 0; margin: 0 0 7px 11px; cursor: pointer }
+button:hover { background: #eef4f0 } .try { margin: 20px 0 0 } fieldset :focus-visible { outline-color: var(--green) }
+
+section { margin-top: 66px }
+ul { padding-left: 22px; max-width: 72ch } li { margin-bottom: 9px } li::marker { color: var(--sun) }
+footer { padding-top: 58px; padding-bottom: 44px; font-size: 16px }
+
+@media (max-width: 860px) {
+  h1 { padding-top: 34px } #road { grid-template-columns: 1fr; margin-top: 30px }
+  .end { padding: 11px 16px } .lanes { min-height: 0; padding: 14px 0 } .lane { font-size: 14px; height: 46px }
+  form { grid-template-columns: minmax(0, 1fr) } .first h2 { font-size: 31px }
+}
+@media (max-width: 420px) {
+  body { font-size: 17px } header, main, footer { padding-left: 18px; padding-right: 18px }
+  fieldset { padding: 16px 16px 18px } button { margin: 0 11px 7px 0 } .two { grid-template-columns: 1fr }
+}

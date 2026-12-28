@@ -1,0 +1,11 @@
+{
+  "name": "stillsent",
+  "version": "0.1.0",
+  "description": "A page shows a CORS error. Did the request arrive all the same? Follows the rules of real browsers.",
+  "type": "module",
+  "bin": { "stillsent": "bin/stillsent.mjs" },
+  "files": ["bin", "site/cors.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StillSent: a CORS error, but did the request arrive?</title>
+<meta name="description" content="The console shows a CORS error. See whether the request reached the server all the same, whether the page may read the answer, and which header is missing.">
+<meta property="og:title" content="CORS said no. The order is gone anyway.">
+<meta property="og:description" content="See whether a request arrives although the console shows a CORS error.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/stillsent/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/stillsent/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%230d4a36'/%3E%3Cpath d='M1 4h9V1l5 4.5-5 4.5V7H1z' fill='%23ffe45c'/%3E%3Cpath d='M15 12H9' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CORS said no. The order is gone anyway.</h1>
+  <p class="lead">A red CORS error in the console does not mean that nothing happened. Often the request arrived and did its work, and only the answer is kept from the page.</p>
+</header>
+<main>
+  <div id="road" aria-hidden="true">
+    <div class="end"><b>The page</b><span id="from"></span></div>
+    <div class="lanes" id="lanes"></div>
+    <div class="end"><b>Your server</b><span>api.shop.example</span></div>
+  </div>
+  <section class="first" aria-labelledby="answer">
+    <h2 id="answer" aria-live="polite"></h2>
+    <p id="why"></p>
+  </section>
+
+  <form id="ask">
+    <fieldset>
+      <legend>The page sends</legend>
+      <div class="two">
+        <div><label for="method">Method</label><select id="method"><option>GET</option><option selected>POST</option><option>PUT</option><option>PATCH</option><option value="patch">patch (small letters)</option><option>DELETE</option></select></div>
+        <div><label for="type">Content-Type</label><select id="type"><option value="application/x-www-form-urlencoded" selected>like a form</option><option value="application/json">application/json</option><option value="text/plain">text/plain</option><option value="multipart/form-data">multipart/form-data</option><option value="">none</option></select></div>
+      </div>
+      <label for="headers">More headers <span>(one on each line)</span></label>
+      <textarea id="headers" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Authorization: Bearer …"></textarea>
+      <label for="origin">The website of the page</label>
+      <input id="origin" value="https://other.example" spellcheck="false" autocapitalize="off" autocomplete="off">
+      <label class="check"><input type="checkbox" id="cookies"> with cookies <span>(credentials: "include")</span></label>
+      <label class="check"><input type="checkbox" id="quiet"> with mode: "no-cors"</label>
+    </fieldset>
+    <fieldset>
+      <legend>Your server answers</legend>
+      <label for="answers">CORS headers</label>
+      <textarea id="answers" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="none, so everything else is refused"></textarea>
+      <label for="status">Status of its answer to OPTIONS</label>
+      <select id="status"><option>200</option><option selected>204</option><option>301</option><option>401</option><option>404</option><option>405</option></select>
+      <p class="try">Or try
+        <button type="button" data-n="json">JSON, all in order</button>
+        <button type="button" data-n="star">* with cookies</button>
+        <button type="button" data-n="delete">a DELETE</button>
+      </p>
+    </fieldset>
+  </form>
+  <noscript><p>This page works the answer out in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="stop">
+    <h2 id="stop">So what does stop it?</h2>
+    <p>CORS opens a door that is closed by default: other websites may not read your answers. It was never meant to keep requests out. An old-fashioned form could always send to any website, so a request that looks like a form needs no permission.</p>
+    <ul>
+      <li><strong>Look at the <code>Origin</code> header</strong> for everything that changes something, and refuse websites you do not know.</li>
+      <li><strong>Give the login cookie <code>SameSite=Lax</code> or <code>Strict</code>.</strong> Then most requests from other websites arrive without it.</li>
+      <li><strong>Ask for a token</strong> that only your own pages know.</li>
+      <li><strong>Accept JSON only as <code>application/json</code>.</strong> If your server also reads JSON that comes as <code>text/plain</code>, the question with OPTIONS is skipped.</li>
+    </ul>
+    <p>And a program that is no browser does not know CORS at all. Whoever may do something has to be checked on the server.</p>
+  </section>
+
+  <section aria-labelledby="checked">
+    <h2 id="checked">Is this right?</h2>
+    <p>Random requests with random answers were sent in real browsers, and the server wrote down what arrived. This page has to say the same. <a href="https://github.com/cagri-yalcin/stillsent#how-it-is-checked">See how it is checked</a>, or <a href="https://github.com/cagri-yalcin/stillsent">ask your own API</a> from the command line.</p>
+  </section>
+</main>
+<footer><p>StillSent is free and open source. Made by <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>. Nothing you type leaves this page.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
