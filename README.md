@@ -53,7 +53,7 @@ What protects the server: look at the `Origin` header for everything that change
 
 `bench/engine.mjs` makes random requests and random answers. `bench/browser.py` lets a real browser send them from one website to another, and the server writes down what arrived. The tool has to say the same three things: does the browser ask first, does the request arrive, can the page read the answer.
 
-In the largest run that was 100,000 requests in Chromium, 300,000 answers, with no difference. In 20,945 of the 90,022 cases in which the page got nothing, the request had arrived.
+In the largest run that was 100,000 requests in Chromium, 300,000 answers, with no difference. In 20,945 of the 90,022 cases in which the page got nothing, the request had arrived. Firefox gave the same 30,000 answers as Chromium in the first run on GitHub.
 
 Every push does it again with new ones, in Chromium and in Firefox.
 
